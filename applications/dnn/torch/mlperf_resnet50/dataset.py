@@ -44,7 +44,9 @@ def shuffle_truncate(dataset, Ntest, seed=21):
     return Subset(dataset, keep)
 
 
-def create_ImageNet_dataloader(ImageNet_root, Ntest=50000, batch_size=32, seed=21):
+def create_ImageNet_dataloader(
+    ImageNet_root, Ntest=50000, batch_size=32, seed=21, *, num_workers=4
+):
     """Create an ImageNet dataloader for inference."""
     # Set ImageNet dataset location here
     valdir = Path(ImageNet_root) / "val"
@@ -80,7 +82,7 @@ def create_ImageNet_dataloader(ImageNet_root, Ntest=50000, batch_size=32, seed=2
         val_dataset,
         batch_size=batch_size,
         shuffle=False,
-        num_workers=4,
+        num_workers=num_workers,
         pin_memory=True,
     )
 
