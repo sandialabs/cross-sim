@@ -6,6 +6,8 @@ First, download the validation dataset (`ILSVRC2012_img_val.tar`) and the develo
 
 In the inference scripts, `inference_resnet50.py` and `baseline_inference_resnet50.py`, set `ImageNet_root` to the path of the directory that contains `val`.
 
+Both scripts default to four data-loading workers. Set `num_workers = 0` in the script to load images in the main process, or adjust the worker count for your machine.
+
 ## PyTorch baseline inference
 
 To run inference on ImageNet using ResNet50-v1.5 in PyTorch (no CrossSim), run:
